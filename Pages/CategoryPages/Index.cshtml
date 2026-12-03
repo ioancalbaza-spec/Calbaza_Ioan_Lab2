@@ -1,4 +1,4 @@
-@page
+@page "{id:int?}"
 @model Calbaza_Ioan_Lab2.Pages.CategoryPages.IndexModel
 
 @{
@@ -24,7 +24,7 @@
     </thead>
     <tbody>
 @foreach (var item in Model.Category) {
-        <tr>
+            <tr class="@(item.ID == Model.CategoryID ? "table-success" : "")">
             <td>
                 @Html.DisplayFor(model => item.CategoryName)
             </td>
@@ -32,7 +32,8 @@
                 @Html.DisplayFor(model => item.BookCategories)
             </td>
             <td>
-                <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
+<a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
                 <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
             </td>
@@ -40,3 +41,24 @@
 }
     </tbody>
 </table>
+
+@if (Model.CategoryID != 0)
+{
+    <h3>Books in Selected Category</h3>
+
+    <table class="table">
+        @foreach (var item in Model.Category)
+        {
+            if (item.ID == Model.CategoryID)
+            {
+                foreach (var bc in item.BookCategories)
+                {
+                    <tr>
+                        <td>@bc.Book.Title</td>
+                        <td>@bc.Book.Author.FullName</td>
+                    </tr>
+                }
+            }
+        }
+    </table>
+}

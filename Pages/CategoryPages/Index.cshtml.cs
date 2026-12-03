@@ -15,9 +15,17 @@ public class IndexModel : PageModel
     }
 
     public IList<Category> Category { get; set; } = default!;
-
-    public async Task OnGetAsync()
+    public int CategoryID { get; set; }
+    public async Task OnGetAsync(int? id)
     {
-        Category = await _context.Category.ToListAsync();
+        Category = await _context.Category
+        .Include(c => c.BookCategories)
+            .ThenInclude(bc => bc.Book)
+                .ThenInclude(b => b.Author)
+        .ToListAsync();
+        if (id != null)
+        {
+            CategoryID = id.Value;
+        }
     }
 }
